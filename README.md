@@ -4,7 +4,7 @@
 
 # Determinex
 
-**Compiler-verified multi-agent AI that gets smarter from its own failures.**
+**Compiler-verified multi-agent AI — every candidate checked, every failure recorded.**
 
 [▶ Watch the walkthrough](https://youtu.be/-RR2YlUERfQ) · [📄 Read the white paper](docs/papers/WHITE_PAPER.md)
 
@@ -112,7 +112,7 @@ rule, and release readiness is deliberately narrow. Each row says what closes it
 > "100%" is a universal claim a single counterexample would destroy, and it was
 > never what the audit established. Re-run with `DETERMINEX_CLOAK_AUDIT=1` to
 > produce a current artifact before making any stronger statement.
-| **Any model correct** | Verified search: `1−(1−p)^K` against a sound oracle | Best single shot |
+| **Any model checkable** | Verified search: `1−(1−p)^K` against a sound oracle | Best single shot |
 | **Bring your own AI** | Claude / Codex / Gemini / local / agents — all oracle-verified | Locked to one vendor |
 | **No cop-out / no slop** | Adjudicator proves impossibility; Validator proves a test is slop | Gives up or guesses |
 
@@ -532,7 +532,7 @@ scripts/
   determinex_hive.py            # Main orchestrator (DAG build loop)
   determinex_swebench_agent.py  # SWE-bench solve loop with Cloak
 
-  # Correctness substrate (2026-06) — oracle-bounded, makes any model correct
+  # Correctness substrate (2026-06) — oracle-bounded candidate checking
   determinex_oracle.py          # Universal pluggable ground-truth oracle (+ synthesizer)
   determinex_verified_search.py # The amplifier core: best-of-K vs the oracle
   determinex_amplified_solve.py # Decompose + route + verified search (brownfield)

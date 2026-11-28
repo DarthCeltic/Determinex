@@ -9,7 +9,7 @@ Lincolnton, North Carolina
 
 ---
 
-## Status — 2026-07-08 Update (Architecture Validation Milestone)
+## Status — 2026-11-28 update (measured scope)
 
 The July 8 update marks the transition from closed engineering milestone to Architecture Validation Milestone. The core architectural scaffolding of Determinex has been implemented, scaled, and proven on edge hardware, though we maintain a strict 0/200 fully-resolved locks pending empirical demonstration of the Native Reimplementation Loop.
 
@@ -19,7 +19,7 @@ New, implemented, and committed:
 - **Edge-Fleet Porting (AIFoundry Hackathon):** To prove the portability and efficiency of Determinex's generated assets, we ported 7 highly-efficient, sub-2B parameter models (SmolLM2, Qwen2.5, Qwen3, TinyLlama, Llama 3.2) to the ET-SoC1 board and submitted them, with pinned SHA256 artifact integrity, as pull requests to the AIFoundry + OpenHW CORE-ET hackathon (`aifoundry-org/hf-hackathon`). The submissions are open and mergeable as of 2026-07-10, pending the hackathon's board-CI approval gate; board-measured results will be cited here once the leaderboard runs complete. No board-verified performance claim is made until then.
 - **Full IDE Realization (Tauri Shell & LiteLLM Proxy):** The Tauri desktop application now orchestrates the full Hive Mind loop. Builder models (1.5B class), Sentinel monitors, and API fallback models are routed seamlessly via the `litellm_config.yaml` proxy, unifying the native desktop experience with the backend deterministic verification engine.
 
-The system is now fully closed-loop, self-improving, and running unattended. Public release remains gated on the release checklist (`RELEASE_CHECKLIST.md`): first provenance-verified native-reimplementation lock, clean SWE-bench baseline reruns, and reproduction instructions a third party can follow end-to-end.
+The repository contains an oracle-bounded build loop with measured components and explicit open items. The current README status table is authoritative for what has been reproduced. ProgramBench remains 0/200 under the strict native-reimplementation rule, and public release claims remain limited to the recorded receipts; unattended general intelligence and universal correctness are not established by this snapshot.
 
 ---
 
