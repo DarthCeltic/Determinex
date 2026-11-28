@@ -49,9 +49,9 @@ examines the tests the synthesizer can derive from a vague specification and one
 A third compares four named bit functions against independent expectations for all 256 unsigned
 8-bit inputs. The demo uses fixed fixtures and makes no model calls.
 
-Run `python verify.py --selftest` in the demo directory to introduce three faults one at a
-time. Each must produce its expected failure while the other two checks still pass.
-[Read the verification code](https://github.com/DarthCeltic/Radeon-hackathon-2026-07/blob/e264d1622f1f9f89e0ebe130b4a17cc141f4193e/Determinex/verify.py).
+Run `python verify.py` from this repository to check one accepted candidate, a wrong-answer
+candidate, a vague specification, and a damaged reference locally. The same fixture suite is
+also available in the historical demo directory; the in-repository command avoids a fork detour.
 
 ### What it is for
 
@@ -85,7 +85,7 @@ with the method stated so it can be repeated or disputed:
 | Reading a formal equivalence run | **6 production Conformal transcripts**, each parse matching the count the log states about itself | Independent derivation — the table total is compared against the log's own prose figure |
 | Refusing a partial proof | A real run with **51 unresolved points** returns `UNKNOWN`, not a pass | Aborts, not-compared and unmapped points all block the verdict |
 | Sampling cost on a GPU | **K=6 costs 1.07× the wall clock** of one candidate, for 5.58× aggregate throughput | Six runs across five instances; prefix-cache hit 93.5% shared vs 1% distinct |
-| The local oracle accepts and rejects fixed examples | `python verify.py` in the linked demo | `--selftest` requires the specific failure expected for each of three mutations |
+| The local oracle accepts and rejects fixed examples | `python verify.py` in this repository | The command includes an explicit damaged-input control and fails closed |
 
 **Open work is tracked on the [roadmap](#roadmap), not hidden.** Three items there carry numbers
 worth reading before forming a view: the SWE-bench baseline is an audited snapshot rather than a
