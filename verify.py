@@ -18,7 +18,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from determinex_io_extractor import Example  # noqa: E402
 from determinex_local_oracle import run_oracle  # noqa: E402
-from determinex_synthesize import oracle_is_vacuous, parse_spec, synthesize_oracle_tests  # noqa: E402
+from determinex_synthesize import (  # noqa: E402
+    oracle_is_vacuous,
+    parse_spec,
+    synthesize_oracle_tests,
+)
 
 
 def candidate(path: Path, body: str) -> None:
@@ -29,7 +33,9 @@ def candidate(path: Path, body: str) -> None:
 
 
 def reference_control() -> bool:
-    data = json.loads((ROOT / "corpus" / "bit_techniques_playbook.json").read_text(encoding="utf-8"))
+    data = json.loads(
+        (ROOT / "corpus" / "bit_techniques_playbook.json").read_text(encoding="utf-8")
+    )
     rows = {row["id"]: row for row in data["entries"]}
     row = rows["reverse_bits"]
     namespace: dict[str, object] = {}
@@ -49,11 +55,19 @@ def main() -> int:
         bad = work / "bad.py"
         candidate(good, "print(n * 2)")
         candidate(bad, "print(42)")
-        good_pass, good_total, good_failures = run_oracle(good, examples=examples, label="in-repo good control")
-        bad_pass, bad_total, bad_failures = run_oracle(bad, examples=examples, label="in-repo damaged control")
-    specific = parse_spec("solution(numbers) returns the average. For example solution([1, 2, 3]) returns 2.0.")
+        good_pass, good_total, good_failures = run_oracle(
+            good, examples=examples, label="in-repo good control"
+        )
+        bad_pass, bad_total, bad_failures = run_oracle(
+            bad, examples=examples, label="in-repo damaged control"
+        )
+    specific = parse_spec(
+        "solution(numbers) returns the average. For example solution([1, 2, 3]) returns 2.0."
+    )
     vague = parse_spec("improve the code quality of my project")
-    spec_ok = len(specific.examples) == 1 and not oracle_is_vacuous(synthesize_oracle_tests(specific))
+    spec_ok = len(specific.examples) == 1 and not oracle_is_vacuous(
+        synthesize_oracle_tests(specific)
+    )
     vague_ok = len(vague.examples) == 0 and oracle_is_vacuous(synthesize_oracle_tests(vague))
     ref_ok = reference_control()
     passed = (
@@ -65,8 +79,16 @@ def main() -> int:
         and vague_ok
         and ref_ok
     )
-    print({"status": "PASS" if passed else "FAIL", "good": good_pass, "bad": bad_pass,
-           "specific_spec": spec_ok, "vague_spec": vague_ok, "damaged_reference_caught": ref_ok})
+    print(
+        {
+            "status": "PASS" if passed else "FAIL",
+            "good": good_pass,
+            "bad": bad_pass,
+            "specific_spec": spec_ok,
+            "vague_spec": vague_ok,
+            "damaged_reference_caught": ref_ok,
+        }
+    )
     return 0 if passed else 1
 
 
