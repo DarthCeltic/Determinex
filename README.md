@@ -13,12 +13,10 @@
 [![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange)](https://rustup.rs)
 [![Models on HuggingFace](https://img.shields.io/badge/🤗%20Models-Determinex-yellow)](https://huggingface.co/darthceltic85)
 [![White Paper](https://img.shields.io/badge/Paper-WHITE__PAPER.md-green)](docs/papers/WHITE_PAPER.md)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-♥-pink)](https://github.com/sponsors/DarthCeltic)
-
-[![AIFoundry Hackathon](https://img.shields.io/badge/%F0%9F%8F%86%20Most%20Validated%20Model%20Ports-brightgreen?style=for-the-badge)](https://github.com/aifoundry-org/hf-hackathon)
-
-**🏆 Most Validated Model Ports**, AIFoundry × OpenHW CORE-ET Hackathon 2026 —
-16 variants across 15 model families, validated on real ET-SoC1 RISC-V silicon.
+Related award: the author's model ports for the
+[AIFoundry × OpenHW CORE-ET Hackathon 2026](https://github.com/aifoundry-org/hf-hackathon)
+won **Most Validated Model Ports** (16 variants across 15 model families, validated on
+ET-SoC1 RISC-V silicon).
 
 *Built by [DarthCeltic](https://github.com/DarthCeltic)*
 
