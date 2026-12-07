@@ -4,4 +4,4 @@
 # pitfalls). Ctrl+C to stop.
 #   powershell -ExecutionPolicy Bypass -File scripts\live_pb.ps1
 $key = Join-Path $env:USERPROFILE ".ssh\id_determinex"
-& ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 -i $key root@5.78.192.163 "bash /tmp/grind/live.sh"
+& ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 -i $key root@eval-host.invalid "bash /tmp/grind/live.sh"

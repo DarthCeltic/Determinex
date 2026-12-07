@@ -6,7 +6,7 @@ Ryan intentionally powered off the Hetzner server after the paid overnight windo
 
 ## Last Known Remote State
 
-- Host: `root@5.78.192.163`
+- Host: `root@eval-host.invalid`
 - Last active run path: `/root/results_ablation_20260605_lowdisk`
 - Workload: B-Uncloaked SWE-bench low-disk chunked rerun
 - Last documented free disk before operator shutdown: 11 GB on `/` after exact inactive ProgramBench task-image cleanup
@@ -24,7 +24,7 @@ Ryan intentionally powered off the Hetzner server after the paid overnight windo
 From PowerShell:
 
 ```powershell
-ssh -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex root@5.78.192.163 "date -u; hostname; df -h /; free -h; ps -eo pid,ppid,stat,etime,cmd | grep -E 'run_swebench|swebench|programbench|docker|python' | grep -v grep | head -40"
+ssh -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex root@eval-host.invalid "date -u; hostname; df -h /; free -h; ps -eo pid,ppid,stat,etime,cmd | grep -E 'run_swebench|swebench|programbench|docker|python' | grep -v grep | head -40"
 ```
 
 If SSH fails after the server is back on, use the existing AGENTS.md runbook to verify `/root`, `/root/.ssh`, and `authorized_keys` permissions. Do not set `/root` to `777`.
@@ -37,7 +37,7 @@ If SSH fails after the server is back on, use the existing AGENTS.md runbook to 
 4. If a report exists, copy it locally before any cleanup:
 
 ```powershell
-scp -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex -r root@5.78.192.163:/root/results_ablation_20260605_lowdisk T:\determinex-staging\hetzner_returns\results_ablation_20260605_lowdisk
+scp -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex -r root@eval-host.invalid:/root/results_ablation_20260605_lowdisk T:\determinex-staging\hetzner_returns\results_ablation_20260605_lowdisk
 ```
 
 5. Only after copying results, decide whether to resume, relaunch, or mark exact blocker.

@@ -44,7 +44,7 @@ def fetch_hetzner_baseline(remote_file: str = "done.v36_final") -> dict:
         "ssh",
         "-i",
         str(Path.home() / ".ssh" / "id_determinex"),
-        "root@5.78.192.163",
+        "root@eval-host.invalid",
         f"cat /root/queue/{remote_file}",
     ]
     try:

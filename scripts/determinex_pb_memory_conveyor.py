@@ -48,7 +48,7 @@ PY = Path(sys.executable)
 SSH = Path(r"C:\Windows\System32\OpenSSH\ssh.exe")
 SCP = Path(r"C:\Windows\System32\OpenSSH\scp.exe")
 SSH_KEY = Path.home() / ".ssh" / "id_citadel"
-REMOTE = "root@5.78.192.163"
+REMOTE = "root@eval-host.invalid"
 REMOTE_ROOT = "/root/Citadel"
 
 PB = ROOT / "corpus" / "programbench"

@@ -39,7 +39,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-HOST = "root@5.78.192.163"
+HOST = "root@eval-host.invalid"
 KEY = str(Path.home() / ".ssh" / "id_citadel")
 SSH = ["ssh", "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=40", "-i", KEY, HOST]
 SCP = ["scp", "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=40", "-i", KEY]

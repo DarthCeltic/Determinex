@@ -23,7 +23,7 @@ HETZ_IMPORT_BASE = Path("T:/determinex-programbench")
 SSH = Path(r"C:\Windows\System32\OpenSSH\ssh.exe")
 SCP = Path(r"C:\Windows\System32\OpenSSH\scp.exe")
 SSH_KEY = Path.home() / ".ssh" / "id_citadel"
-SSH_HOST = "root@5.78.192.163"
+SSH_HOST = "root@eval-host.invalid"
 REMOTE_BASE = "/root/citadel-programbench"
 PYTHON = Path(sys.executable)
 

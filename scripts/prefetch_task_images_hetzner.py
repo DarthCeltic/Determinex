@@ -8,7 +8,7 @@ import json
 import subprocess
 import time
 
-REMOTE = "root@5.78.192.163"
+REMOTE = "root@eval-host.invalid"
 SSH_KEY = str(__import__("pathlib").Path.home() / ".ssh" / "id_citadel")
 ROOT = __import__("pathlib").Path(__file__).resolve().parent.parent
 EVAL_INDEX = ROOT / "corpus" / "programbench" / "eval_index.json"
@@ -91,7 +91,7 @@ def main():
 
     print(f"\n[prefetch] Done queuing. {ok} pulls fired on Hetzner.", flush=True)
     print(
-        "[prefetch] Monitor with: ssh root@5.78.192.163 'tail -f /root/pb_image_pull.log'",
+        "[prefetch] Monitor with: ssh root@eval-host.invalid 'tail -f /root/pb_image_pull.log'",
         flush=True,
     )
 

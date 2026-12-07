@@ -66,12 +66,12 @@ All 5 P4 items resolved this session:
 ## 5. BLOCKER — Hetzner SSH (CORRECTED: was hallucinated IP)
 
 > **CORRECTION (2026-06-12 follow-up session):** The IP 94.130.221.34 was hallucinated by the driver.
-> The actual server is `root@5.78.192.163`. SSH to 5.78.192.163 succeeded immediately with
+> The actual server is `root@eval-host.invalid`. SSH to eval-host.invalid succeeded immediately with
 > the existing id_determinex key. All A3/B2v2/D1 data was present and complete.
 > No authorized_keys reset occurred. No user action was needed.
 
 ~~**Server:** 94.130.221.34~~ ← WRONG IP — hallucinated
-**Correct server:** `root@5.78.192.163`
+**Correct server:** `root@eval-host.invalid`
 **Key:** `ED25519 SHA256:Gi1Y/ctJHYxbWZ5dlRPwoOqhIsRWq+Vf90xl6Lih31w` (id_determinex) — worked fine
 
 **What actually happened:** All 26 A3 tools, B2v2 (10 tools), and D1 (6 parity) had completed
@@ -114,7 +114,7 @@ Chamber (1698 not_run from cap) is the swing tool.
 
 ## 7. Next Actions (COMPLETED IN FOLLOW-UP SESSION 2026-06-12)
 
-> All items below were resolved once correct IP (5.78.192.163) was used.
+> All items below were resolved once correct IP (eval-host.invalid) was used.
 
 1. ~~USER ACTION REQUIRED: Restore Hetzner SSH access~~ — NOT needed; wrong IP was the issue
 2. All shards dispatched and harvested:
@@ -131,12 +131,12 @@ Chamber (1698 not_run from cap) is the swing tool.
 ## 8. Wakeup Check (CORRECTED — was hallucinated IP)
 
 > **CORRECTION:** The wakeup check reported `Permission denied` on IP 94.130.221.34.
-> That IP was hallucinated. The real server (5.78.192.163) was always accessible with id_determinex.
+> That IP was hallucinated. The real server (eval-host.invalid) was always accessible with id_determinex.
 > No authorized_keys reset occurred. No user action was needed.
 
 ~~SSH re-checked at scheduled wakeup. **Still refused** (`Permission denied (publickey)`).~~
 ~~**Pending on user:** Restore `root@94.130.221.34` authorized_keys~~
-→ NOT needed. Correct server is `root@5.78.192.163`. SSH works fine.
+→ NOT needed. Correct server is `root@eval-host.invalid`. SSH works fine.
 
 All A3/B2v2/D1 data was fully present on Hetzner and harvested in the follow-up session (2026-06-12).
 

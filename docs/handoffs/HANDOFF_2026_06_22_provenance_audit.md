@@ -29,7 +29,7 @@ The "65 ProgramBench locks" are **real PB resolutions but source-assisted + hidd
 ---
 
 ## WHAT'S RUNNING (autonomous)
-- **Hetzner belt** = all-200 eval engine: `ssh root@5.78.192.163`, `pb_parallel.py heavy.list --slots 2` (heavy.list = 113-tool lockable-first queue, mega-whales last). Guards: `diskguard.sh` (prune images at 80%), `memguard2.sh` (kill heaviest at <1.2GB free). `/tmp/grind/`.
+- **Hetzner belt** = all-200 eval engine: `ssh root@eval-host.invalid`, `pb_parallel.py heavy.list --slots 2` (heavy.list = 113-tool lockable-first queue, mega-whales last). Guards: `diskguard.sh` (prune images at 80%), `memguard2.sh` (kill heaviest at <1.2GB free). `/tmp/grind/`.
 - **corpus_loop** (local, plateaued): `C:/tmp/corpus_loop.py`, log `C:/tmp/corpus_loop.log`, report `logs/programbench_factory/CORPUS_NEEDS_REPORT.md`.
 - **Local verification** (suspect — ran on some WRONG tarballs): `C:/tmp/verify2.sh`, results `C:/tmp/verify2.log`. **REDO against sha-matched submissions.**
 

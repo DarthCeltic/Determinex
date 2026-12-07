@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 
-REMOTE = "root@5.78.192.163"
+REMOTE = "root@eval-host.invalid"
 SSH_KEY = os.environ.get("DETERMINEX_SSH_KEY", str(Path.home() / ".ssh" / "id_citadel"))
 
 

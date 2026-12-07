@@ -1,5 +1,5 @@
 param(
-    [string]$HostName = "root@5.78.192.163",
+    [string]$HostName = "root@eval-host.invalid",
     [string]$KeyPath = "$HOME\.ssh\id_determinex",
     [int]$IntervalSeconds = 60,
     [string]$LogPath = "logs\programbench_factory\hetzner_unpause_watch.log"

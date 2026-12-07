@@ -24,7 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 OVR_REL = "corpus/programbench/per_tool_overrides"
-BOX = "root@5.78.192.163"
+BOX = "root@eval-host.invalid"
 KEY = str(Path.home() / ".ssh" / "id_citadel")
 BOX_ROOT = "/root/Citadel"
 

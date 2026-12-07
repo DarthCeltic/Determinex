@@ -61,7 +61,7 @@ Before starting any new tool or rerun, each agent should do these checks:
 
 ```powershell
 git status --short
-ssh -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex root@5.78.192.163 "pgrep -af 'programbench|swebench|run_evaluation|run_chain|docker exec' || true; docker ps --format '{{.Names}}\t{{.Status}}\t{{.Image}}' | head -30"
+ssh -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_determinex root@eval-host.invalid "pgrep -af 'programbench|swebench|run_evaluation|run_chain|docker exec' || true; docker ps --format '{{.Names}}\t{{.Status}}\t{{.Image}}' | head -30"
 .venv\Scripts\python.exe scripts\pb_native_eval_queue.py --top 20
 ```
 

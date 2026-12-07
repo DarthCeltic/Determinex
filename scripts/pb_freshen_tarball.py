@@ -18,7 +18,7 @@ Usage:
 
 Requirements:
   - SSH key at ~/.ssh/id_citadel
-  - Hetzner host: root@5.78.192.163
+  - Hetzner host: root@eval-host.invalid
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-HETZNER_HOST = "root@5.78.192.163"
+HETZNER_HOST = "root@eval-host.invalid"
 SSH_KEY = str(Path.home() / ".ssh" / "id_citadel")
 SSH_OPTS = ["-o", "StrictHostKeyChecking=no", "-i", SSH_KEY]
 

@@ -74,11 +74,11 @@ python scripts/determinex_notify.py "Stack v3 installed"
 ### Phase B — Hetzner ops stack
 ```bash
 # 1. scp configs
-scp -r docker/monitoring/* root@5.78.192.163:/root/determinex-ops/
-scp scripts/install_hetzner_stack.sh root@5.78.192.163:/root/
+scp -r docker/monitoring/* root@eval-host.invalid:/root/determinex-ops/
+scp scripts/install_hetzner_stack.sh root@eval-host.invalid:/root/
 
 # 2. SSH and bootstrap
-ssh root@5.78.192.163
+ssh root@eval-host.invalid
 TAILSCALE_AUTHKEY=tskey-xxx \
 DETERMINEX_NOTIFY_URL=https://discord.com/... \
 bash /root/install_hetzner_stack.sh
@@ -93,7 +93,7 @@ bash /root/install_hetzner_stack.sh
 
 ### Phase C — Programbench cache patch (one-time, manual)
 ```bash
-ssh root@5.78.192.163
+ssh root@eval-host.invalid
 cp /root/ProgramBench/src/programbench/eval/eval.py /root/ProgramBench/src/programbench/eval/eval.py.determinex_bak
 python3 /tmp/pb_patch.py  # already uploaded
 ```
@@ -101,13 +101,13 @@ This makes all subsequent evals 5-10× faster because compiled images persist.
 
 ### Phase D — Worker upgrade
 ```bash
-scp scripts/worker_v2.sh root@5.78.192.163:/root/queue/worker.sh
+scp scripts/worker_v2.sh root@eval-host.invalid:/root/queue/worker.sh
 chmod +x /root/queue/worker.sh
 ```
 
 ### Phase E — k3s + ArgoCD (long-term)
 ```bash
-ssh root@5.78.192.163
+ssh root@eval-host.invalid
 # install_hetzner_stack.sh already installs k3s
 k3s kubectl create namespace argocd
 k3s kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml

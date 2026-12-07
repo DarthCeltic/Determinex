@@ -89,7 +89,7 @@ mkdir -p "$COMPOSE_DIR"
 # (assumes user has scp'd the docker-compose.yml + configs to $COMPOSE_DIR)
 if [ ! -f "$COMPOSE_DIR/docker-compose.yml" ]; then
     echo "  WARNING: $COMPOSE_DIR/docker-compose.yml not found"
-    echo "  Run from local: scp -r docker/monitoring/* root@5.78.192.163:$COMPOSE_DIR/"
+    echo "  Run from local: scp -r docker/monitoring/* root@eval-host.invalid:$COMPOSE_DIR/"
 else
     cd "$COMPOSE_DIR"
     cat > .env <<EOF

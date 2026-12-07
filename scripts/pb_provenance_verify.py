@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from determinex_crucible import _BUNDLED_MARKERS, resolve_base_image  # reuse
 
-HETZNER_IP = os.environ.get("DETERMINEX_HETZNER_IP", "5.78.192.163")
+HETZNER_IP = os.environ.get("DETERMINEX_HETZNER_IP", "eval-host.invalid")
 SSH_KEY = str(Path.home() / ".ssh" / "id_citadel")
 SSH = ["ssh", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=no"]
 SCP = ["scp", "-i", SSH_KEY, "-o", "StrictHostKeyChecking=no"]

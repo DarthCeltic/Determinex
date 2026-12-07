@@ -46,7 +46,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-HOST = "root@5.78.192.163"
+HOST = "root@eval-host.invalid"
 KEY = str(Path.home() / ".ssh" / "id_citadel")
 HZ_ROOT = "/root/citadel-programbench"
 LOCAL_ROOT = Path("T:/determinex-programbench")

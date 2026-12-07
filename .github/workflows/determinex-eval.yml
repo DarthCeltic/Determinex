@@ -78,7 +78,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           mkdir -p ~/.ssh && echo "$HETZNER_SSH_KEY" > ~/.ssh/id_determinex && chmod 600 ~/.ssh/id_determinex
-          ssh-keyscan -H 5.78.192.163 >> ~/.ssh/known_hosts
+          ssh-keyscan -H ${{ vars.DETERMINEX_EVAL_HOST }} >> ~/.ssh/known_hosts
           # Pull latest scaffold from this repo & deploy.
           # NOTE (2026-07-26): the remote path/key were renamed here as part of
           # retiring the Citadel name. The box is DOWN as of this change, so this
@@ -87,7 +87,7 @@ jobs:
           # If the box is restored from an old image still using the Citadel
           # paths, this job fails loudly rather than silently doing the wrong
           # thing; fix the box to match, don't revert this.
-          ssh -i ~/.ssh/id_determinex root@5.78.192.163 'cd /root/determinex-programbench && git pull && bash /root/queue/relaunch_pool.sh'
+          ssh -i ~/.ssh/id_determinex root@${{ vars.DETERMINEX_EVAL_HOST }} 'cd /root/determinex-programbench && git pull && bash /root/queue/relaunch_pool.sh'
           # Notify Discord
           curl -fsS -X POST -H 'Content-Type: application/json' \
             -d "{\"content\":\"🚀 Determinex pool relaunched from CI (commit ${GITHUB_SHA::8})\"}" \

@@ -270,7 +270,7 @@ def call_deepseek(prompt: str, model: str = "deepseek-chat") -> str:
 
 def call_ollama(prompt: str, model: str = "qwen2.5-coder:7b") -> str:
     """Ollama call. Honors OLLAMA_HOST env var (default localhost:11434).
-    For Hetzner: export OLLAMA_HOST=http://5.78.192.163:11434
+    For Hetzner: export OLLAMA_HOST=http://eval-host.invalid:11434
     """
     import urllib.request
 

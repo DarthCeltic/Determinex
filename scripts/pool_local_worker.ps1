@@ -3,7 +3,7 @@ param(
     [int]$TimeoutMin = 20,
     [string]$Tier = "light",  # local prefers light tools by default
     [string]$SshKey = "$env:USERPROFILE\.ssh\id_determinex",
-    [string]$HetznerHost = "root@5.78.192.163",
+    [string]$HetznerHost = "root@eval-host.invalid",
     [string]$LogPath = "C:\Dev\Determinex\logs\pool_$($WorkerId).log"
 )
 $ErrorActionPreference = "Stop"
