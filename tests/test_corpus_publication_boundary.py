@@ -178,3 +178,102 @@ def test_genuinely_secret_paths_are_still_never_published():
     """Relaxing corpus must not have relaxed anything else."""
     for must_stay in (".env", ".env.local", ".git", "logs", "sessions", ".venv"):
         assert must_stay in PM.NEVER, f"{must_stay} fell off the never-publish list"
+
+
+# ── docs/: product documentation publishes, working notes do not ─────────────
+
+
+def test_working_note_subtrees_under_docs_are_withheld():
+    """`docs` publishes as one top-level entry, so these would otherwise travel with it."""
+    paths = [
+        "docs/campaign/PROTOCOL.md",
+        "docs/campaign/parked.json",
+        "docs/materials/social_pack.md",
+        "docs/ARCHITECTURE.md",
+        "docs/papers/WHITE_PAPER.md",
+    ]
+    kept, dropped = PM.filter_docs(paths, cited={"docs/handoffs/": set()})
+    assert kept == ["docs/ARCHITECTURE.md", "docs/papers/WHITE_PAPER.md"]
+    assert dropped == 3
+
+
+def test_a_handoff_report_publishes_only_when_something_published_names_it():
+    cited = {"docs/handoffs/": {"docs/handoffs/A_REPORT.md"}}
+    kept, dropped = PM.filter_docs(
+        ["docs/handoffs/A_REPORT.md", "docs/handoffs/B_NOTES.md"], cited=cited
+    )
+    assert kept == ["docs/handoffs/A_REPORT.md"]
+    assert dropped == 1
+
+
+def test_docs_filter_reads_windows_separators():
+    kept, dropped = PM.filter_docs(
+        ["docs\\campaign\\PROTOCOL.md", "docs\\guide.md"], cited={"docs/handoffs/": set()}
+    )
+    assert kept == ["docs\\guide.md"]
+    assert dropped == 1
+
+
+def test_a_working_note_cannot_keep_another_working_note_published(tmp_path, monkeypatch):
+    """Citations are counted from outside the withheld subtrees only."""
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True, timeout=120)
+
+    files = {
+        "locks/sentinel/X_LOCK.json": '{"doc_path": "docs/handoffs/A_REPORT.md"}',
+        "docs/handoffs/A_REPORT.md": "the report a lock names",
+        "docs/handoffs/B_NOTES.md": "see docs/handoffs/C_NOTES.md",
+        "docs/handoffs/C_NOTES.md": "named only by another note",
+        "docs/campaign/BOARD.md": "see docs/handoffs/B_NOTES.md",
+        "README.md": "The record is docs/handoffs/D_REPORT.md.",
+        "docs/handoffs/D_REPORT.md": "named at the end of a sentence",
+        "locks/sentinel/OLD_LOCK.json": '{"doc": "docs/E_REPORT.md"}',
+        "docs/handoffs/E_REPORT.md": "a lock names it where it used to live",
+    }
+    for rel, text in files.items():
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text + "\n", encoding="utf-8")
+    git("init", "-q")
+    git("add", "-A")
+    monkeypatch.setattr(PM, "REPO", tmp_path)
+
+    assert PM.cited_paths("docs/handoffs/") == {
+        "docs/handoffs/A_REPORT.md",
+        "docs/handoffs/D_REPORT.md",
+        "docs/handoffs/E_REPORT.md",
+    }
+    kept, dropped = PM.filter_docs(sorted(f for f in files if f.startswith("docs/")))
+    assert kept == [
+        "docs/handoffs/A_REPORT.md",
+        "docs/handoffs/D_REPORT.md",
+        "docs/handoffs/E_REPORT.md",
+    ]
+    assert dropped == 3
+
+
+def test_every_report_a_release_lock_names_is_still_published():
+    """The reason `docs/handoffs/` is filtered instead of blocked outright."""
+    import json
+
+    named: set[str] = set()
+    for lock in sorted((REPO_ROOT / "locks" / "sentinel").glob("*.json")):
+        try:
+            blob = json.loads(lock.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(blob, dict):
+            continue
+        for key in ("doc_path", "doc", "final_report"):
+            value = blob.get(key)
+            if isinstance(value, str) and value.startswith("docs/handoffs/"):
+                named.add(value)
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z", "docs/handoffs"], cwd=REPO_ROOT, capture_output=True, timeout=120
+    ).stdout.decode("utf-8", errors="replace")
+    present = sorted(p for p in tracked.split("\0") if p in named)
+    if not present:
+        pytest.skip("no lock in this checkout names a tracked handoff report")
+    kept, _ = PM.filter_docs(present)
+    assert kept == present, f"withheld although a lock names it: {sorted(set(present) - set(kept))}"
