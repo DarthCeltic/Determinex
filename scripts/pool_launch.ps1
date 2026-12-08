@@ -14,7 +14,7 @@ param(
     [int]$HetznerHeavyLanes = 5,
     [switch]$ResetQueue,
     [string]$SshKey = "$env:USERPROFILE\.ssh\id_determinex",
-    [string]$HetznerHost = "root@5.78.192.163"
+    [string]$HetznerHost = "root@eval-host.invalid"
 )
 
 # Derive tier timeouts if not specified

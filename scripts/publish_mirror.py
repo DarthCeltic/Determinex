@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -250,6 +251,67 @@ def filter_corpus(paths: list[str]) -> tuple[list[str], int]:
     return kept, dropped
 
 
+#: Working notes kept under `docs/` in the development checkout. They are not product
+#: documentation -- coordination boards, session logs, drafts of outreach material -- and a
+#: reader of the public repository has no use for them. `docs` is published as ONE top-level
+#: entry, so without this they travel with it on every publish.
+DOCS_WORKING_SUBTREES = ("docs/campaign/", "docs/materials/")
+
+#: `docs/handoffs/` is mostly the same kind of working note, but release locks under
+#: `locks/sentinel/` name some of its reports by path (`doc_path`). A lock whose report is
+#: unreachable is a claim on trust, so a file here publishes exactly when a tracked file
+#: outside these subtrees names it. Derived on every run, not kept by hand: a new lock that
+#: cites a new report brings that report with it, and nothing else arrives by default.
+DOCS_CITED_ONLY_SUBTREES = ("docs/handoffs/",)
+
+
+def cited_paths(subtree: str) -> set[str]:
+    """Paths under `subtree` that a tracked file outside the working subtrees names."""
+    excluded = DOCS_WORKING_SUBTREES + DOCS_CITED_ONLY_SUBTREES
+    out = run(
+        ["git", "grep", "-I", "-h", "-o", "-E", re.escape(subtree) + r"[A-Za-z0-9_.-]+", "--", "."]
+        + [f":(exclude){e.rstrip('/')}" for e in excluded],
+        check=False,  # git grep exits 1 when nothing matches
+    )
+    # A path at the end of a sentence picks up the full stop.
+    cited = {line.strip().rstrip(".") for line in out.splitlines() if line.strip()}
+    # Older locks name their report where it used to live (`"doc": "docs/<name>.md"`), before
+    # the reports were gathered into this subtree. The pointer is stale but the report is
+    # still that lock's record, so a file here that a lock names by FILENAME stays too.
+    out = run(
+        ["git", "grep", "-I", "-h", "-o", "-E", r"[A-Za-z0-9_.-]+\.md", "--", "locks"],
+        check=False,
+    )
+    lock_named = {line.strip() for line in out.splitlines() if line.strip()}
+    cited.update(
+        path
+        for path in (p.replace("\\", "/") for p in tracked_files_under(subtree))
+        if path.rsplit("/", 1)[-1] in lock_named
+    )
+    return cited
+
+
+def filter_docs(
+    paths: list[str], cited: dict[str, set[str]] | None = None
+) -> tuple[list[str], int]:
+    """Keep product documentation, drop working notes. See the two tuples above."""
+    if cited is None:
+        cited = {s: cited_paths(s) for s in DOCS_CITED_ONLY_SUBTREES}
+    kept: list[str] = []
+    dropped = 0
+    for path in paths:
+        posix = path.replace("\\", "/")
+        if posix.startswith(DOCS_WORKING_SUBTREES):
+            dropped += 1
+            continue
+        subtree = next((s for s in DOCS_CITED_ONLY_SUBTREES if posix.startswith(s)), None)
+        if subtree is not None and posix not in cited.get(subtree, set()):
+            dropped += 1
+            continue
+        kept.append(path)
+    return kept, dropped
+
+
 def collect(allowlist: list[str], allow_new: bool) -> tuple[list[str], list[str]]:
     """Resolve the allowlist to a concrete tracked-file list."""
     files: list[str] = []
@@ -295,6 +357,11 @@ def collect(allowlist: list[str], allow_new: bool) -> tuple[list[str], list[str]
             kept, dropped = filter_corpus(found)
             if dropped:
                 skipped.append(f"{entry} ({dropped} vendored upstream file(s) withheld)")
+            found = kept
+        elif top == "docs":
+            kept, dropped = filter_docs(found)
+            if dropped:
+                skipped.append(f"{entry} ({dropped} working note(s) withheld)")
             found = kept
         files.extend(found)
     if not allow_new:

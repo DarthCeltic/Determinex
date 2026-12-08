@@ -8,7 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 
-REMOTE = "root@5.78.192.163"
+REMOTE = "root@eval-host.invalid"
 SSH_KEY = str(Path.home() / ".ssh" / "id_citadel")
 ROOT = Path(__file__).resolve().parent.parent
 EVAL_INDEX = ROOT / "corpus" / "programbench" / "eval_index.json"

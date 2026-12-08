@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = "SilentlyContinue"
 $key = Join-Path $env:USERPROFILE ".ssh\id_determinex"
-$rhost = "root@5.78.192.163"
+$rhost = "root@eval-host.invalid"
 $sshOpts = @("-o","StrictHostKeyChecking=no","-o","ConnectTimeout=15","-i",$key)
 $driveLog = "C:\tmp\pb_drive.log"
 

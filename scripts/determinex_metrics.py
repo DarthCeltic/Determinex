@@ -87,7 +87,7 @@ def collect() -> str:
                 str(Path.home() / ".ssh" / "id_citadel"),
                 "-o",
                 "ConnectTimeout=3",
-                "root@5.78.192.163",
+                "root@eval-host.invalid",
                 "wc -l /root/queue/pending_light.txt /root/queue/pending_heavy.txt /root/queue/claimed.txt /root/queue/done.txt 2>/dev/null",
             ],
             capture_output=True,

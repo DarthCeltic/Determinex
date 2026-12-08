@@ -82,7 +82,7 @@ PB_STAGING = _detect_pb_staging()
 
 # Hetzner config
 HETZNER_CONFIG = ROOT / "config" / "hetzner.json"
-HETZNER_IP = "5.78.192.163"
+HETZNER_IP = "eval-host.invalid"
 HETZNER_SSH_KEY = Path.home() / ".ssh" / "id_citadel"
 HETZNER_REMOTE_DIR = "/root/determinex-pb-uncap"
 

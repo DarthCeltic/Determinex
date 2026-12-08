@@ -10,7 +10,7 @@
 # Future (with v2 patch): wipe by submission hash mismatch.
 set -uo pipefail
 
-HETZNER="${HETZNER:-root@5.78.192.163}"
+HETZNER="${HETZNER:-root@eval-host.invalid}"
 KEY="${KEY:-$HOME/.ssh/id_determinex}"
 MODE="all"
 if [ "${1:-}" = "--older-than" ]; then
