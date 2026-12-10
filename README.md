@@ -13,6 +13,8 @@
 [![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange)](https://rustup.rs)
 [![Models on HuggingFace](https://img.shields.io/badge/🤗%20Models-Determinex-yellow)](https://huggingface.co/darthceltic85)
 [![White Paper](https://img.shields.io/badge/Paper-WHITE__PAPER.md-green)](docs/papers/WHITE_PAPER.md)
+
+<a href="https://getaiatlas.com/projects/DarthCeltic/Determinex"><img src="https://getaiatlas.com/api/badge/DarthCeltic/Determinex" alt="Mapped by AI-Atlas" width="600"></a>
 Related award: the author's model ports for the
 [AIFoundry × OpenHW CORE-ET Hackathon 2026](https://github.com/aifoundry-org/hf-hackathon)
 won **Most Validated Model Ports** (16 variants across 15 model families, validated on
